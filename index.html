@@ -204,13 +204,35 @@ for(const k in LINKS)document.getElementById(k).href=LINKS[k];
 
 // ===== EDIT HERE: add your real projects =====
 // platforms: "Facebook" | "Instagram" | "TikTok" | "LinkedIn". Replace art with image: "photo.jpg" to use a real picture.
-const PROJECTS=[
- {name:"Brew & Bloom Cafe",headline:"Fresh Coffee Daily",desc:"Daily posts and stories for a local coffee shop.",platforms:["Instagram","Facebook"],colors:["#0B6B50","#3FE0A5"],stats:[["+180%","reach"],["+2.4k","followers"]]},
- {name:"Urban Threads",headline:"New Season Drop",desc:"Reels and product shoots for a fashion label.",platforms:["TikTok","Instagram"],colors:["#1b1b2f","#E1306C"],stats:[["60+","videos"],["3x","engagement"]]},
- {name:"FitHub Gym",headline:"Join Now. Save 30%",desc:"Campaigns that filled a new branch.",platforms:["Facebook","Instagram"],colors:["#B9801C","#E8A93A"],stats:[["410","leads"],["-35%","cost per lead"]]},
- {name:"Nova Dental",headline:"Smile With Confidence",desc:"Trust-building content for a dental clinic.",platforms:["Facebook","LinkedIn"],colors:["#0A4D7A","#3FA9E0"],stats:[["+90%","bookings"],["4.9","rating"]]},
- {name:"Apex Consulting",headline:"Grow Your Business",desc:"Thought-leadership posts for a B2B firm.",platforms:["LinkedIn"],colors:["#0A2A55","#0A66C2"],stats:[["+5k","impressions"],["38","leads"]]},
- {name:"Spice Route",headline:"Taste The Tradition",desc:"Food photography and short recipe reels.",platforms:["TikTok","Instagram"],colors:["#7A1F0A","#E8A93A"],stats:[["120","posts"],["5x","saves"]]}
+const PROJECTS = [
+  {
+    name: "Nova Dental",
+    headline: "Smile With Confidence",
+    desc: "Creative content for a modern dental practice.",
+    platforms: ["Instagram"],
+    image: "nova-dental.jpg"
+  },
+  {
+    name: "Ayre Real Estate",
+    headline: "Find Your Next Home",
+    desc: "Creative content for a real estate brand.",
+    platforms: ["Instagram"],
+    image: "ayre-realstate.jpg"
+  },
+  {
+    name: "MTW Fitness",
+    headline: "Stronger Every Day",
+    desc: "Creative content for a fitness brand.",
+    platforms: ["Instagram"],
+    image: "mtw-fitness.jpg"
+  },
+  {
+    name: "Neo Coffee Bar",
+    headline: "Your Daily Coffee Moment",
+    desc: "Creative content for a coffee brand.",
+    platforms: ["Instagram"],
+    image: "neo-coffee-bar.jpg"
+  }
 ];
 const PF={Facebook:"fb",Instagram:"ig",TikTok:"tt",LinkedIn:"li"};
 function art(p,i){
