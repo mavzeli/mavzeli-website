@@ -249,8 +249,7 @@ function render(c){
   grid.innerHTML=PROJECTS.map((p,i)=>({p,i})).filter(x=>c==='All'||x.p.platforms.includes(c)).map(({p,i})=>`
   <article class="card">${p.image?`<img src="${p.image}" alt="${p.name}" style="width:100%;display:block">`:art(p,i)}
   <div class="body">${p.platforms.map(x=>`<span class="pf ${PF[x]}">${x}</span>`).join(' ')}<h3>${p.name}</h3><p>${p.desc}</p>
-  <div class="res">${p.stats.map(s=>`<span><b>${s[0]}</b>${s[1]}</span>`).join('')}</div></div></article>`).join('');
-}
+  <div class="res">${(p.stats||[]).map(s=>`<span><b>${s[0]}</b>${s[1]}</span>`).join('')}
 ['All','Facebook','Instagram','TikTok','LinkedIn'].forEach((c,i)=>{
   const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',i===0);
   b.onclick=()=>{filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(c)};
