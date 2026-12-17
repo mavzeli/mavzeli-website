@@ -244,25 +244,59 @@ function art(p,i){
   if(t===2)d+=`<path d="M0 220 120 150 230 200 400 90V300H0z" fill="#000" opacity=".22"/><path d="M0 255 140 195 250 240 400 150V300H0z" fill="#fff" opacity=".16"/><text x="200" y="110" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="36" fill="#fff">${l1}</text><text x="200" y="152" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="36" fill="#fff">${l2}</text><rect x="165" y="172" width="70" height="5" rx="2" fill="#E8A93A"/>`;
   return `<svg viewBox="0 0 400 300" role="img" aria-label="Demo post for ${p.name}">${d}</svg>`;
 }
-const grid=document.getElementById('grid'),filters=document.getElementById('filters');
-function render(c){
-  grid.innerHTML=PROJECTS.map((p,i)=>({p,i})).filter(x=>c==='All'||x.p.platforms.includes(c)).map(({p,i})=>`
-  <article class="card">${p.image?`<img src="${p.image}" alt="${p.name}" style="width:100%;display:block">`:art(p,i)}
-  <div class="body">${p.platforms.map(x=>`<span class="pf ${PF[x]}">${x}</span>`).join(' ')}<h3>${p.name}</h3><p>${p.desc}</p>
-  <div class="res">${(p.stats||[]).map(s=>`<span><b>${s[0]}</b>${s[1]}</span>`).join('')}
-['All','Facebook','Instagram','TikTok','LinkedIn'].forEach((c,i)=>{
-  const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',i===0);
-  b.onclick=()=>{filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(c)};
-  filters.appendChild(b);
+
+const grid=document.getElementById('grid');
+const filters=document.getElementById('filters');
+
+function render(category){
+  grid.innerHTML=PROJECTS
+    .map((p,i)=>({p,i}))
+    .filter(x=>category==='All'||x.p.platforms.includes(category))
+    .map(({p,i})=>`
+      <article class="card">
+        ${p.image
+          ? `<img src="${p.image}" alt="${p.name}" style="width:100%;display:block;aspect-ratio:4/3;object-fit:cover" onerror="this.style.display='none'">`
+          : art(p,i)}
+        <div class="body">
+          ${p.platforms.map(x=>`<span class="pf ${PF[x]||''}">${x}</span>`).join(' ')}
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="res">
+            ${(p.stats||[]).map(s=>`<span><b>${s[0]}</b>${s[1]}</span>`).join('')}
+          </div>
+        </div>
+      </article>
+    `).join('');
+}
+
+['All','Facebook','Instagram','TikTok','LinkedIn'].forEach((category,i)=>{
+  const button=document.createElement('button');
+  button.textContent=category;
+  button.setAttribute('aria-pressed',i===0);
+  button.onclick=()=>{
+    filters.querySelectorAll('button').forEach(b=>{
+      b.setAttribute('aria-pressed',b===button);
+    });
+    render(category);
+  };
+  filters.appendChild(button);
 });
+
 render('All');
 
-document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('need').value=a.dataset.plan}));
+document.querySelectorAll('[data-plan]').forEach(a=>{
+  a.addEventListener('click',()=>{
+    document.getElementById('need').value=a.dataset.plan;
+  });
+});
+
 document.getElementById('form').addEventListener('submit',e=>{
-  e.preventDefault();const f=new FormData(e.target);
-  const body=`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nPlan: ${f.get('need')}\n\n${f.get('msg')}`;
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const body=`Name: ${f.get('name')}
+Email: ${f.get('email')}
+Plan: ${f.get('need')}
+
+${f.get('msg')}`;
   location.href=`mailto:mavzel.01@gmail.com?subject=${encodeURIComponent('New enquiry from '+f.get('name'))}&body=${encodeURIComponent(body)}`;
 });
-</script>
-</body>
-</html>
